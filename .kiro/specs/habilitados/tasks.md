@@ -94,11 +94,11 @@ Implementar el endpoint `POST /habilitados` que, dado un arreglo de códigos de 
     - Se ejecuta después de registrar el link del run fallido de 6.1–6.3.
     - _Requisitos: 8.1, 9.1_
 
-- [ ] 7. Actualizar `TRAZABILIDAD.md`
+- [x] 7. Actualizar `TRAZABILIDAD.md`
   - Completar la tabla `Requisito → gate → evidencia` para los requisitos no funcionales (3 a 9): indicar el test o gate, la herramienta y el umbral, si bloquea, la etapa del pipeline, y dejar las columnas `Run fallido` y `Run corregido` listas para que el equipo registre la evidencia de cada gate al ejecutar el pipeline.
   - _Requisitos: 3–9_
 
-- [ ] 8. Checkpoint final — Confirmar integridad de la implementación
+- [x] 8. Checkpoint final — Confirmar integridad de la implementación
   - Ejecutar `npm test` y verificar que la suite completa pasa sin errores. Consultar al usuario si surgen dudas.
 
 ## Notes
