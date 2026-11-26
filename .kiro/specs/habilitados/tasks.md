@@ -71,7 +71,7 @@ Implementar el endpoint `POST /habilitados` que, dado un arreglo de códigos de 
     - La respuesta está ordenada por `id` ascendente.
     - _Requisitos: 6.1, 6.2, 6.3, 6.4; casos no definidos de design.md_
 
-- [ ] 5. Checkpoint — Ejecutar toda la suite y revisar cobertura
+- [x] 5. Checkpoint — Ejecutar toda la suite y revisar cobertura
   - Ejecutar `npm test -- --coverage --coverageThreshold='{"global":{"lines":80}}'` y confirmar que todos los tests nuevos y existentes pasan y que la cobertura de líneas es ≥ 80 %. Si no lo es, agregar tests para los módulos con menor cobertura (p. ej. `src/util/formato.js`). Consultar al usuario si surgen dudas.
   - _Requisito: 7.1_
 
