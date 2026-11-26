@@ -27,8 +27,11 @@ function buildTestApp() {
   // Same error-handling middleware as in src/app.js
   // eslint-disable-next-line no-unused-vars
   app.use((err, req, res, next) => {
+    if (err instanceof SyntaxError && err.status === 400) {
+      return res.status(400).json({ error: 'cuerpo JSON inválido' });
+    }
     console.error(err);
-    res.status(500).json({ error: 'internal server error' });
+    res.status(500).json({ error: 'error interno del servidor' });
   });
 
   return app;
@@ -40,6 +43,6 @@ describe('Middleware de errores (Requisito 3.1)', () => {
     const res = await request(app).get('/test-error');
 
     expect(res.status).toBe(500);
-    expect(res.body).toEqual({ error: 'internal server error' });
+    expect(res.body).toEqual({ error: 'error interno del servidor' });
   });
 });

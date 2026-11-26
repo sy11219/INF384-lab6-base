@@ -8,7 +8,7 @@ Implementar el endpoint `POST /habilitados` que, dado un arreglo de códigos de 
 
 ## Tasks
 
-- [ ] 1. Actualizar `src/app.js`: límite de cuerpo, nueva ruta y error handler mejorado
+- [x] 1. Actualizar `src/app.js`: límite de cuerpo, nueva ruta y error handler mejorado
   - Cambiar `app.use(express.json())` por `app.use(express.json({ limit: '10kb' }))` para rechazar cuerpos mayores a 10 KB antes de parsear.
   - Registrar la nueva ruta: `app.use('/habilitados', require('./routes/habilitados'))` antes del error handler.
   - Reemplazar el error handler existente por uno que distinga `SyntaxError` con `status === 400` (cuerpo JSON inválido → 400 `"cuerpo JSON inválido"`) de cualquier otro error (→ 500 `"error interno del servidor"`). El mensaje genérico cambia de `'internal server error'` a `'error interno del servidor'`.
