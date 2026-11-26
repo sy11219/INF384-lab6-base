@@ -4,13 +4,15 @@
 
 | Requisito | Gate (herramienta y umbral) | Bloquea / avisa | Etapa | Run fallido | Run corregido |
 | --- | --- | --- | --- | --- | --- |
-| 3. `aprobados` no es arreglo, está ausente o tiene elementos no texto → 400 | Tests Jest en `tests/habilitados.test.js` (job `build`) | Bloquea | pull request y push a main | [CI#10](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907856052) | [CI#16](https://github.com/sy11219/INF384-lab6-base/actions/runs/45909397859) |
-| 4. `aprobados` con más de 87 elementos → 400 en < 200 ms | Tests Jest en `tests/habilitados.test.js` (job `build`) | Bloquea | pull request y push a main | [CI#10](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907856052) | [CI#16](https://github.com/sy11219/INF384-lab6-base/actions/runs/45909397859) |
-| 5. Código fuera de `^[A-Z0-9]{6}$` (incluye `1INF30<script>`) → 400 sin repetir el valor | Tests Jest en `tests/habilitados.test.js` (job `build`) | Bloquea | pull request y push a main | [CI#10](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907856052) | [CI#16](https://github.com/sy11219/INF384-lab6-base/actions/runs/45909397859) |
-| 6. Error no controlado → 500 genérico sin stack ni rutas; JSON inválido → 400 | Tests Jest en `tests/habilitados.test.js` (job `build`) | Bloquea | pull request y push a main | [CI#10](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907856052) | [CI#16](https://github.com/sy11219/INF384-lab6-base/actions/runs/45909397859) |
-| 7.1 Cobertura de líneas ≥ 80 % | Jest `--coverageThreshold` lines 80 (job `build`) | Bloquea | pull request y push a main | [CI#8](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907249050) | [CI#16](https://github.com/sy11219/INF384-lab6-base/actions/runs/45909397859) |
-| 8.1 Sin vulnerabilidades de severidad alta o crítica | `npm audit --audit-level=high` (job `sca`) | Bloquea | pull request y push a main | [CI#8](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907249050) | [CI#16](https://github.com/sy11219/INF384-lab6-base/actions/runs/45909397859) |
+| 3. `aprobados` no es arreglo, está ausente o tiene elementos no texto → 400 | Tests Jest en `tests/habilitados.test.js` (job `build`) | Bloquea | pull request y push a main | [CI#10](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907856052) | [CI#14](https://github.com/sy11219/INF384-lab6-base/actions/runs/45908621171)\* |
+| 4. `aprobados` con más de 87 elementos → 400 en < 200 ms | Tests Jest en `tests/habilitados.test.js` (job `build`) | Bloquea | pull request y push a main | [CI#10](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907856052) | [CI#14](https://github.com/sy11219/INF384-lab6-base/actions/runs/45908621171)\* |
+| 5. Código fuera de `^[A-Z0-9]{6}$` (incluye `1INF30<script>`) → 400 sin repetir el valor | Tests Jest en `tests/habilitados.test.js` (job `build`) | Bloquea | pull request y push a main | [CI#10](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907856052) | [CI#14](https://github.com/sy11219/INF384-lab6-base/actions/runs/45908621171)\* |
+| 6. Error no controlado → 500 genérico sin stack ni rutas; JSON inválido → 400 | Tests Jest en `tests/habilitados.test.js` (job `build`) | Bloquea | pull request y push a main | [CI#10](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907856052) | [CI#14](https://github.com/sy11219/INF384-lab6-base/actions/runs/45908621171)\* |
+| 7.1 Cobertura de líneas ≥ 80 % | Jest `--coverageThreshold` lines 80 (job `build`) | Bloquea | pull request y push a main | [CI#8](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907249050) | [CI#14](https://github.com/sy11219/INF384-lab6-base/actions/runs/45908621171)\* |
+| 8.1 Sin vulnerabilidades de severidad alta o crítica | `npm audit --audit-level=high` (job `sca`) | Bloquea | pull request y push a main | [CI#8](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907249050) | [CI#9](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907591617)\* |
 | 9.1 Ningún secreto en el repositorio | gitleaks `git` sobre todo el historial (job `secretos`) | Bloquea | pull request y push a main | [CI#8](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907249050) y [CI#9](https://github.com/sy11219/INF384-lab6-base/actions/runs/45907591617) | [CI#16](https://github.com/sy11219/INF384-lab6-base/actions/runs/45909397859) |
+
+\*: El run completo figura en rojo porque el job `secretos` fallaba por el README de gitleaks copiado por error al repositorio en el commit 1646569. En ese run, el job que verifica este requisito (`build` en CI#14, `sca` en CI#9) ya está en verde. El run completo deja de fallar en [CI#16](https://github.com/sy11219/INF384-lab6-base/actions/runs/45909397859), el primero con los tres jobs en verde.
 
 **Diagnóstico de los runs fallidos:**
 
@@ -23,7 +25,6 @@
   - `6.1-6.3 error no controlado → 500 "error interno del servidor", sin stack trace ni ruta de archivo`
   - `6.4 cuerpo no JSON → 400 "cuerpo JSON inválido", sin stack trace`
 - **Cobertura:** en CI#8 el job `build` falló con 67,21 % de líneas (`src/util/formato.js` sin tests). En CI#12 seguía bajo el umbral (79,77 %). Con los tests agregados en CI#14 llegó a 100 % (70 tests en verde).
-- **Por qué los runs CI#9 a CI#15 figuran en rojo:** el job `secretos` falló por el README de gitleaks copiado por error (Secretos 2). Los demás jobs se fueron corrigiendo en esos commits. El run corregido de todos los requisitos es CI#16 (commit de limpieza), el primero con los tres jobs en verde.
 
 ## Cambios a la propuesta de Kiro
 
