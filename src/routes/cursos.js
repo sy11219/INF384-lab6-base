@@ -27,4 +27,26 @@ router.get('/', (req, res) => {
   res.json(repositorio.listar().map(mapearCurso));
 });
 
+router.get('/:codigo', (req, res) => {
+  const curso = repositorio.obtener(req.params.codigo);
+
+  if (!curso) {
+    return res.status(404).json({ error: 'curso no encontrado' });
+  }
+
+  const prerequisites = (curso.prerequisites || []).map((id) => {
+    const prereq = repositorio.obtener(id);
+    return { id, name: prereq ? prereq.name : null };
+  });
+
+  res.json({
+    id: curso.id,
+    name: curso.name,
+    credits: curso.credits,
+    cycle: curso.cycle,
+    type: curso.type,
+    prerequisites,
+  });
+});
+
 module.exports = router;
