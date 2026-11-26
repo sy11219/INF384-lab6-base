@@ -75,7 +75,7 @@ Implementar el endpoint `POST /habilitados` que, dado un arreglo de códigos de 
   - Ejecutar `npm test -- --coverage --coverageThreshold='{"global":{"lines":80}}'` y confirmar que todos los tests nuevos y existentes pasan y que la cobertura de líneas es ≥ 80 %. Si no lo es, agregar tests para los módulos con menor cobertura (p. ej. `src/util/formato.js`). Consultar al usuario si surgen dudas.
   - _Requisito: 7.1_
 
-- [ ] 6. Actualizar `.github/workflows/ci.yml` con los tres gates de CI — **se ejecuta primero**
+- [x] 6. Actualizar `.github/workflows/ci.yml` con los tres gates de CI — **se ejecuta primero**
   - [x] 6.1 Agregar el gate de cobertura al job `build`
     - Reemplazar el paso `Ejecutar pruebas` por `npm test -- --coverage --coverageThreshold='{"global":{"lines":80}}'`. El umbral vive en CI, no en `jest.config.js`, para que `npm test` local no falle si la cobertura cae momentáneamente.
     - _Requisito: 7.1_
@@ -88,7 +88,7 @@ Implementar el endpoint `POST /habilitados` que, dado un arreglo de códigos de 
     - Crear un job independiente `secretos` con `actions/checkout@v4` y `fetch-depth: 0` (historial completo), descarga del binario oficial gitleaks v8.24.3 para Linux, y ejecución de `./gitleaks git . --redact -v`. Falla si se detecta algún secreto en cualquier commit del historial.
     - _Requisito: 9.1_
 
-  - [ ] 6.4 Corregir los hallazgos que detectan los gates
+  - [x] 6.4 Corregir los hallazgos que detectan los gates
     - SCA: ejecutar `npm install lodash@4.18.1` para eliminar la vulnerabilidad alta de `lodash` 4.17.20, y verificar con `npm audit --audit-level=high`.
     - Secretos: dejar vacío `CATALOGO_API_KEY` en `config/ejemplo.env` y crear `.gitleaksignore` con un comentario de la razón (clave de ejemplo expuesta en el commit base, rotada) y el fingerprint que reporta el job `secretos`.
     - Se ejecuta después de registrar el link del run fallido de 6.1–6.3.

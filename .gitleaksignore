@@ -1,0 +1,5 @@
+# La clave CATALOGO_API_KEY presente en el commit base (7506fec) era una clave de ejemplo
+# expuesta intencionalmente en el repositorio de inicio del laboratorio.
+# La clave ha sido rotada y el campo se dejó vacío en config/ejemplo.env.
+# Se registra el fingerprint para suprimir el hallazgo histórico.
+7506fecff32b342baaa4aa5dcb595bb5ccc75634:config/ejemplo.env:generic-api-key:4
