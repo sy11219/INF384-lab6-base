@@ -3,3 +3,5 @@
 # La clave ha sido rotada y el campo se dejó vacío en config/ejemplo.env.
 # Se registra el fingerprint para suprimir el hallazgo histórico.
 7506fecff32b342baaa4aa5dcb595bb5ccc75634:config/ejemplo.env:generic-api-key:4
+# Falso positivo: README de gitleaks copiado por error en 1646569 (ejemplo de su documentación, no es una credencial); el archivo se restauró.
+1646569de406df1a0948cbdaaf9861235b86b810:README.md:sidekiq-secret:50
