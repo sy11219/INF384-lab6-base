@@ -76,15 +76,15 @@ Implementar el endpoint `POST /habilitados` que, dado un arreglo de códigos de 
   - _Requisito: 7.1_
 
 - [ ] 6. Actualizar `.github/workflows/ci.yml` con los tres gates de CI — **se ejecuta primero**
-  - [ ] 6.1 Agregar el gate de cobertura al job `build`
+  - [x] 6.1 Agregar el gate de cobertura al job `build`
     - Reemplazar el paso `Ejecutar pruebas` por `npm test -- --coverage --coverageThreshold='{"global":{"lines":80}}'`. El umbral vive en CI, no en `jest.config.js`, para que `npm test` local no falle si la cobertura cae momentáneamente.
     - _Requisito: 7.1_
 
-  - [ ] 6.2 Agregar el job `sca` para auditoría de dependencias
+  - [x] 6.2 Agregar el job `sca` para auditoría de dependencias
     - Crear un job independiente `sca` que ejecute `npm ci` seguido de `npm audit --audit-level=high`. Falla si hay vulnerabilidades de gravedad alta o crítica.
     - _Requisito: 8.1_
 
-  - [ ] 6.3 Agregar el job `secretos` para detección de secretos con gitleaks
+  - [x] 6.3 Agregar el job `secretos` para detección de secretos con gitleaks
     - Crear un job independiente `secretos` con `actions/checkout@v4` y `fetch-depth: 0` (historial completo), descarga del binario oficial gitleaks v8.24.3 para Linux, y ejecución de `./gitleaks git . --redact -v`. Falla si se detecta algún secreto en cualquier commit del historial.
     - _Requisito: 9.1_
 

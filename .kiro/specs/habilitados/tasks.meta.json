@@ -1,0 +1,41 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "6.1 Agregar el gate de cobertura al job `build`": [
+      {
+        "executionId": "f9435c38-ad3e-4f72-9271-0c5b579699c5",
+        "chatSessionId": "sess_f5d86148-bba1-4bb3-94c6-fbf5ac181a4c",
+        "timestamp": 1795733198584
+      },
+      {
+        "executionId": "f9435c38-ad3e-4f72-9271-0c5b579699c5",
+        "chatSessionId": "sess_f5d86148-bba1-4bb3-94c6-fbf5ac181a4c",
+        "timestamp": 1795733209430
+      }
+    ],
+    "6.2 Agregar el job `sca` para auditoría de dependencias": [
+      {
+        "executionId": "822a471a-147e-4aec-a897-af0116a33a4c",
+        "chatSessionId": "sess_0d10c457-3bdc-48e0-a3ee-fff3888968e1",
+        "timestamp": 1795733234000
+      },
+      {
+        "executionId": "822a471a-147e-4aec-a897-af0116a33a4c",
+        "chatSessionId": "sess_0d10c457-3bdc-48e0-a3ee-fff3888968e1",
+        "timestamp": 1795733254146
+      }
+    ],
+    "6.3 Agregar el job `secretos` para detección de secretos con gitleaks": [
+      {
+        "executionId": "b144010f-beb6-455e-9e9c-e7ef32f24ae6",
+        "chatSessionId": "sess_d40677ce-6958-42e9-8f03-aa04eae521ab",
+        "timestamp": 1795733324137
+      },
+      {
+        "executionId": "b144010f-beb6-455e-9e9c-e7ef32f24ae6",
+        "chatSessionId": "sess_d40677ce-6958-42e9-8f03-aa04eae521ab",
+        "timestamp": 1795733342422
+      }
+    ]
+  }
+}
