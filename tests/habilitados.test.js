@@ -1,5 +1,6 @@
 const request = require('supertest');
 const app = require('../src/app');
+const repositorio = require('../src/data/repositorio');
 
 describe('POST /habilitados — validación de entrada', () => {
   // Requisito 3.1 — aprobados debe ser un arreglo
@@ -93,7 +94,6 @@ describe('POST /habilitados — validación de entrada', () => {
 });
 
 describe('4.8 errores no controlados y casos no definidos', () => {
-  const repositorio = require('../src/data/repositorio');
 
   afterEach(() => {
     jest.restoreAllMocks();
@@ -187,4 +187,149 @@ describe('4.8 errores no controlados y casos no definidos', () => {
     const sorted = [...ids].sort((a, b) => a.localeCompare(b));
     expect(ids).toEqual(sorted);
   });
+});
+
+describe('4.1 Requisito 1 — cálculo de cursos habilitados (ejemplos)', () => {
+  // Requisito 1.3 — exactamente 27 cursos habilitados con los tres códigos dados
+  test('1.3 POST ["1INF25","1INF27","1INF49"] → 200 y exactamente 27 objetos', async () => {
+    const res = await request(app)
+      .post('/habilitados')
+      .send({ aprobados: ['1INF25', '1INF27', '1INF49'] });
+
+    expect(res.status).toBe(200);
+    expect(Array.isArray(res.body)).toBe(true);
+    expect(res.body).toHaveLength(27);
+  });
+
+  // Requisito 1.4 — la respuesta anterior incluye los cuatro ids específicos
+  test('1.4 la misma respuesta contiene los ids 1INF29, 1INF30, 1INF31 y 1INF32', async () => {
+    const res = await request(app)
+      .post('/habilitados')
+      .send({ aprobados: ['1INF25', '1INF27', '1INF49'] });
+
+    expect(res.status).toBe(200);
+    const ids = res.body.map((c) => c.id);
+    expect(ids).toContain('1INF29');
+    expect(ids).toContain('1INF30');
+    expect(ids).toContain('1INF31');
+    expect(ids).toContain('1INF32');
+  });
+
+  // Requisito 1.5 — aprobados vacío → solo cursos sin prerrequisitos
+  test('1.5 POST [] → 200 y únicamente cursos con prerequisites vacío', async () => {
+    const res = await request(app)
+      .post('/habilitados')
+      .send({ aprobados: [] });
+
+    expect(res.status).toBe(200);
+    expect(Array.isArray(res.body)).toBe(true);
+
+    // Derivar el conjunto esperado dinámicamente desde el repositorio
+    const sinPrereqs = repositorio
+      .listar()
+      .filter((c) => c.prerequisites.length === 0)
+      .map((c) => c.id)
+      .sort((a, b) => a.localeCompare(b));
+
+    const retornados = res.body.map((c) => c.id).sort((a, b) => a.localeCompare(b));
+
+    expect(retornados).toEqual(sinPrereqs);
+  });
+
+  // Requisito 1.6 — ningún curso aprobado aparece en la respuesta
+  test.each([
+    [['1INF25', '1INF27', '1INF49']],
+    [['1INF25']],
+    [['1INF27', '1INF49']],
+  ])('1.6 ningún id de aprobados (%p) aparece en la respuesta', async (aprobados) => {
+    const res = await request(app)
+      .post('/habilitados')
+      .send({ aprobados });
+
+    expect(res.status).toBe(200);
+    const idsRespuesta = res.body.map((c) => c.id);
+    for (const id of aprobados) {
+      expect(idsRespuesta).not.toContain(id);
+    }
+  });
+
+  // Requisito 1.1 — cada curso retornado tiene todos sus prerrequisitos en aprobados
+  test.each([
+    [['1INF25', '1INF27', '1INF49']],
+    [[]],
+    [['1INF25']],
+  ])('1.1 todos los cursos retornados tienen sus prerrequisitos satisfechos (aprobados=%p)', async (aprobados) => {
+    const res = await request(app)
+      .post('/habilitados')
+      .send({ aprobados });
+
+    expect(res.status).toBe(200);
+
+    // Reconstruir un mapa id → prerequisites desde el repositorio
+    const cursoPorId = new Map(
+      repositorio.listar().map((c) => [c.id, c.prerequisites])
+    );
+    const aprobadosSet = new Set(aprobados);
+
+    for (const curso of res.body) {
+      const prereqs = cursoPorId.get(curso.id) ?? [];
+      for (const prereq of prereqs) {
+        expect(aprobadosSet.has(prereq)).toBe(true);
+      }
+    }
+  });
+
+  // Requisito 1.2 — cursos sin prerrequisitos (no aprobados) siempre aparecen
+  test.each([
+    [['1INF25', '1INF27', '1INF49']],
+    [['1INF25']],
+  ])('1.2 cursos sin prerrequisitos que no están aprobados siempre aparecen en la respuesta (aprobados=%p)', async (aprobados) => {
+    const res = await request(app)
+      .post('/habilitados')
+      .send({ aprobados });
+
+    expect(res.status).toBe(200);
+    const idsRespuesta = new Set(res.body.map((c) => c.id));
+    const aprobadosSet = new Set(aprobados);
+
+    const sinPrereqsNoAprobados = repositorio
+      .listar()
+      .filter((c) => c.prerequisites.length === 0 && !aprobadosSet.has(c.id));
+
+    for (const curso of sinPrereqsNoAprobados) {
+      expect(idsRespuesta.has(curso.id)).toBe(true);
+    }
+  });
+});
+
+describe('Properties 4 y 5 — estructura de cada objeto retornado', () => {
+  // **Validates: Requirements 2.1, 2.2**
+  test.each([
+    [[]],
+    [['1INF25']],
+    [['1INF27']],
+    [['1INF49']],
+    [['1INF25', '1INF27']],
+    [['1INF25', '1INF27', '1INF49']],
+  ])(
+    'Property 4 & 5: cada objeto retornado tiene los campos correctos y no incluye prerequisites (aprobados=%j)',
+    async (aprobados) => {
+      const res = await request(app).post('/habilitados').send({ aprobados });
+
+      expect(res.status).toBe(200);
+      expect(Array.isArray(res.body)).toBe(true);
+
+      for (const curso of res.body) {
+        // Property 4: campos obligatorios presentes (Requisito 2.1)
+        expect(curso).toHaveProperty('id');
+        expect(curso).toHaveProperty('name');
+        expect(curso).toHaveProperty('credits');
+        expect(curso).toHaveProperty('cycle');
+        expect(curso).toHaveProperty('type');
+
+        // Property 5: prerequisites ausente (Requisito 2.2)
+        expect(curso.prerequisites).toBeUndefined();
+      }
+    }
+  );
 });

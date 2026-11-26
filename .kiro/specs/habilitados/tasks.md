@@ -24,18 +24,18 @@ Implementar el endpoint `POST /habilitados` que, dado un arreglo de códigos de 
     - Construir un `Set` a partir de `aprobados` (los duplicados se ignoran). Llamar a `repositorio.listar()` (nunca leer `cursos.json` directamente). Filtrar los cursos que cumplen: todos sus `prerequisites` están en el `Set` **y** su `id` no está en el `Set`. Ordenar por `id` ascendente. Mapear cada curso habilitado a `{ id, name, credits, cycle, type }`, omitiendo `prerequisites`. Devolver el arreglo con `res.json(...)`.
     - _Requisitos: 1.1, 1.2, 1.5, 1.6, 2.1, 2.2_
 
-- [ ] 3. Checkpoint — Verificar comportamiento básico de la ruta
+- [x] 3. Checkpoint — Verificar comportamiento básico de la ruta
   - Ejecutar `npm test` y confirmar que todos los tests existentes y los de seguridad (4.6 y 4.8) pasan con la nueva implementación. Consultar al usuario si surgen dudas.
 
-- [ ] 4. Crear `tests/habilitados.test.js` con pruebas de propiedad y casos concretos
-  - [ ] 4.1 Escribir tests de ejemplo para los criterios del Requisito 1
+- [x] 4. Crear `tests/habilitados.test.js` con pruebas de propiedad y casos concretos
+  - [x] 4.1 Escribir tests de ejemplo para los criterios del Requisito 1
     - `POST { "aprobados": ["1INF25","1INF27","1INF49"] }` → 200, exactamente 27 objetos.
     - La respuesta anterior contiene los ids `1INF29`, `1INF30`, `1INF31` y `1INF32`.
     - `POST { "aprobados": [] }` → 200, solo cursos cuyo arreglo `prerequisites` está vacío.
     - Ningún curso cuyo `id` esté en `aprobados` aparece en la respuesta.
     - _Requisitos: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
 
-  - [ ] 4.2 Escribir tests de estructura de respuesta (Properties 4 y 5)
+  - [x] 4.2 Escribir tests de estructura de respuesta (Properties 4 y 5)
     - Usar `test.each` con distintos arreglos `aprobados` válidos. Para cada objeto retornado verificar que contiene `id`, `name`, `credits`, `cycle` y `type`, y que `prerequisites` es `undefined`.
     - _Requisitos: 2.1, 2.2_
 

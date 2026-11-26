@@ -122,6 +122,49 @@
         "chatSessionId": "sess_83860b77-fd35-498c-87b5-002abdfbb44b",
         "timestamp": 1795733950475
       }
+    ],
+    "3. Checkpoint — Verificar comportamiento básico de la ruta": [
+      {
+        "executionId": "6bf1e979-ed81-4b4b-b8b9-3818b18c1830",
+        "chatSessionId": "sess_7dfee289-f299-4e0e-b0c6-2440524926bc",
+        "timestamp": 1795734004424
+      },
+      {
+        "executionId": "6bf1e979-ed81-4b4b-b8b9-3818b18c1830",
+        "chatSessionId": "sess_7dfee289-f299-4e0e-b0c6-2440524926bc",
+        "timestamp": 1795734023871
+      }
+    ],
+    "4.1 Escribir tests de ejemplo para los criterios del Requisito 1": [
+      {
+        "executionId": "74b8c1f7-ed43-4d3c-96d4-afd68d729d03",
+        "chatSessionId": "sess_27164d00-5420-40af-b3db-7bf4738ed513",
+        "timestamp": 1795734036637
+      },
+      {
+        "executionId": "74b8c1f7-ed43-4d3c-96d4-afd68d729d03",
+        "chatSessionId": "sess_27164d00-5420-40af-b3db-7bf4738ed513",
+        "timestamp": 1795734085841
+      }
+    ],
+    "4.2 Escribir tests de estructura de respuesta (Properties 4 y 5)": [
+      {
+        "executionId": "2dd9f9f0-0ff5-4035-b078-5f293af34d2e",
+        "chatSessionId": "sess_1b03e7ed-3e49-4ebd-b18a-accc024d7d9b",
+        "timestamp": 1795734097835
+      },
+      {
+        "executionId": "2dd9f9f0-0ff5-4035-b078-5f293af34d2e",
+        "chatSessionId": "sess_1b03e7ed-3e49-4ebd-b18a-accc024d7d9b",
+        "timestamp": 1795734122483
+      }
+    ],
+    "4. Crear `tests/habilitados.test.js` con pruebas de propiedad y casos concretos": [
+      {
+        "executionId": "2dd9f9f0-0ff5-4035-b078-5f293af34d2e",
+        "chatSessionId": "sess_1b03e7ed-3e49-4ebd-b18a-accc024d7d9b",
+        "timestamp": 1795734122557
+      }
     ]
   }
 }
