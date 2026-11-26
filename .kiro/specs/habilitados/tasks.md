@@ -54,7 +54,7 @@ Implementar el endpoint `POST /habilitados` que, dado un arreglo de códigos de 
     - Usar `test.each` con varios arreglos `aprobados` válidos. Para cada `id` del arreglo `aprobados`, afirmar que no aparece en la respuesta.
     - **Validates: Requisito 1.6**
 
-  - [ ] 4.6 Escribir tests para validaciones de entrada (Requisitos 3, 4 y 5) — **se ejecuta antes de las tareas 1 y 2; los tests deben fallar**
+  - [x] 4.6 Escribir tests para validaciones de entrada (Requisitos 3, 4 y 5) — **se ejecuta antes de las tareas 1 y 2; los tests deben fallar**
     - Usar `test.each` para: valores no arreglo (`null`, `string`, `number`, `object`, `boolean`) → 400 `"aprobados debe ser un arreglo"`; `aprobados` ausente → 400 `"aprobados debe ser un arreglo"`; arreglo con 88 elementos → 400 `"aprobados no puede tener más de 87 elementos"` (verificar también que responde en < 200 ms); arreglo con exactamente 87 elementos válidos → 200; elementos no string (p. ej. `[1]`, `[null]`) → 400 `"código inválido"`; códigos con < 6 chars, > 6 chars, minúsculas, caracteres no alfanuméricos y el valor `"1INF30<script>"` → 400 `"código inválido"` y el cuerpo no contiene el valor enviado.
     - _Requisitos: 3.1, 3.2, 3.3, 4.1, 4.2, 4.3, 5.1, 5.2, 5.3, 5.4, 5.5_
 
@@ -63,7 +63,7 @@ Implementar el endpoint `POST /habilitados` que, dado un arreglo de códigos de 
     - Usar `test.each` con distintos strings con formato inválido. Afirmar que la respuesta es 400 `"código inválido"` y que `JSON.stringify(res.body)` no contiene el valor enviado.
     - **Validates: Requisitos 5.1, 5.2, 5.3, 5.4, 5.5**
 
-  - [ ] 4.8 Escribir tests para errores no controlados y casos no definidos — **se ejecuta antes de las tareas 1 y 2; los tests de error deben fallar**
+  - [x] 4.8 Escribir tests para errores no controlados y casos no definidos — **se ejecuta antes de las tareas 1 y 2; los tests de error deben fallar**
     - Error no controlado: usar `jest.spyOn(repositorio, 'listar')` para lanzar un error cuyo mensaje contiene una ruta de archivo y la palabra `at `. Verificar respuesta 500 `{ "error": "error interno del servidor" }`, sin stack trace ni rutas.
     - Cuerpo no JSON en `POST /habilitados` → 400 `{ "error": "cuerpo JSON inválido" }`, sin stack trace.
     - Código con formato válido inexistente (`ZZZ999`) → 200 sin efecto en el resultado.

@@ -55,6 +55,30 @@
         "chatSessionId": "sess_da501bd3-e280-443f-82e9-4fcf4c23519c",
         "timestamp": 1795733578272
       }
+    ],
+    "4.6 Escribir tests para validaciones de entrada (Requisitos 3, 4 y 5) — **se ejecuta antes de las tareas 1 y 2; los tests deben fallar**": [
+      {
+        "executionId": "82282a94-020a-4ebe-8db4-24769e81d840",
+        "chatSessionId": "sess_3f0d5400-f602-430a-8aa1-8cc8f0f5fdee",
+        "timestamp": 1795733618035
+      },
+      {
+        "executionId": "82282a94-020a-4ebe-8db4-24769e81d840",
+        "chatSessionId": "sess_3f0d5400-f602-430a-8aa1-8cc8f0f5fdee",
+        "timestamp": 1795733658995
+      }
+    ],
+    "4.8 Escribir tests para errores no controlados y casos no definidos — **se ejecuta antes de las tareas 1 y 2; los tests de error deben fallar**": [
+      {
+        "executionId": "0df37cbc-affa-44f7-b90b-7b1b1e2add04",
+        "chatSessionId": "sess_ef574abe-746d-43e7-94a7-2f95944618bc",
+        "timestamp": 1795733693864
+      },
+      {
+        "executionId": "0df37cbc-affa-44f7-b90b-7b1b1e2add04",
+        "chatSessionId": "sess_ef574abe-746d-43e7-94a7-2f95944618bc",
+        "timestamp": 1795733748474
+      }
     ]
   }
 }
