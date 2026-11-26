@@ -91,6 +91,37 @@
         "chatSessionId": "sess_4db34939-911e-4227-bd4c-d261eb06ebbc",
         "timestamp": 1795733838742
       }
+    ],
+    "2.1 Implementar la validación de entrada en el handler `POST /`": [
+      {
+        "executionId": "1d1da0c9-054e-40d5-958a-de97469f95c1",
+        "chatSessionId": "sess_639618d9-8f9e-4a97-b041-3fe9ab3a6180",
+        "timestamp": 1795733869364
+      },
+      {
+        "executionId": "1d1da0c9-054e-40d5-958a-de97469f95c1",
+        "chatSessionId": "sess_639618d9-8f9e-4a97-b041-3fe9ab3a6180",
+        "timestamp": 1795733905307
+      }
+    ],
+    "2.2 Implementar el cálculo de cursos habilitados y la serialización de respuesta": [
+      {
+        "executionId": "efef8206-f431-4a24-98d0-bff457051d70",
+        "chatSessionId": "sess_83860b77-fd35-498c-87b5-002abdfbb44b",
+        "timestamp": 1795733919509
+      },
+      {
+        "executionId": "efef8206-f431-4a24-98d0-bff457051d70",
+        "chatSessionId": "sess_83860b77-fd35-498c-87b5-002abdfbb44b",
+        "timestamp": 1795733950317
+      }
+    ],
+    "2. Crear `src/routes/habilitados.js` con validación y lógica de negocio": [
+      {
+        "executionId": "efef8206-f431-4a24-98d0-bff457051d70",
+        "chatSessionId": "sess_83860b77-fd35-498c-87b5-002abdfbb44b",
+        "timestamp": 1795733950475
+      }
     ]
   }
 }

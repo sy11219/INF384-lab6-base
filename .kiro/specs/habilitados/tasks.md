@@ -15,12 +15,12 @@ Implementar el endpoint `POST /habilitados` que, dado un arreglo de códigos de 
   - Actualizar `tests/errores.test.js`: cambiar la aserción que espera `'internal server error'` para esperar `'error interno del servidor'`.
   - _Requisitos: 6.1, 6.2, 6.3, 6.4_
 
-- [ ] 2. Crear `src/routes/habilitados.js` con validación y lógica de negocio
-  - [ ] 2.1 Implementar la validación de entrada en el handler `POST /`
+- [x] 2. Crear `src/routes/habilitados.js` con validación y lógica de negocio
+  - [x] 2.1 Implementar la validación de entrada en el handler `POST /`
     - Validar en orden: (1) `body.aprobados` existe y es arreglo → 400 `"aprobados debe ser un arreglo"`; (2) `body.aprobados.length <= 87` → 400 `"aprobados no puede tener más de 87 elementos"`; (3) cada elemento es `string` → 400 `"código inválido"`; (4) cada elemento coincide con `/^[A-Z0-9]{6}$/` → 400 `"código inválido"`. Los mensajes de error nunca repiten ni incluyen el valor recibido.
     - _Requisitos: 3.1, 3.2, 3.3, 4.1, 4.2, 5.1, 5.2, 5.3, 5.4, 5.5_
 
-  - [ ] 2.2 Implementar el cálculo de cursos habilitados y la serialización de respuesta
+  - [x] 2.2 Implementar el cálculo de cursos habilitados y la serialización de respuesta
     - Construir un `Set` a partir de `aprobados` (los duplicados se ignoran). Llamar a `repositorio.listar()` (nunca leer `cursos.json` directamente). Filtrar los cursos que cumplen: todos sus `prerequisites` están en el `Set` **y** su `id` no está en el `Set`. Ordenar por `id` ascendente. Mapear cada curso habilitado a `{ id, name, credits, cycle, type }`, omitiendo `prerequisites`. Devolver el arreglo con `res.json(...)`.
     - _Requisitos: 1.1, 1.2, 1.5, 1.6, 2.1, 2.2_
 
